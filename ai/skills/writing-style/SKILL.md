@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: My prose voice and conventions for scientific and professional writing. Use whenever drafting or editing papers, abstracts, proposals, grant sections, cover letters, letters of support, research/teaching statements, public-science articles, peer reviews of manuscripts (first-round or re-review), or emails meant to sound like me.
+description: My prose voice and conventions for scientific and professional writing. Use whenever I'm drafting or editing any of the following... scientific papers, reports, abstracts, proposals, grants, cover letters, job applications, letters of support, research/teaching statements, peer reviews of others' work (first-round or re-review), responses to peer reviews of my own work (first-round or rereview), public-science articles, or emails and other communications.
 ---
 
 # core voice (all registers):
@@ -76,6 +76,7 @@ description: My prose voice and conventions for scientific and professional writ
 - **long but strictly logical sentences**
 - **equations**: inline with every term defined.
 - **Results and caveats that bear on interpretation** (e.g., why semi-arid agreement is lower) These belong in the main text, not buried in Methods.
+
 ## peer reviews:
 - **Structure (first round)**:
   1. One-paragraph neutral summary of what the authors did and claim, in my words (shows I understood it before I judge it).
@@ -120,6 +121,35 @@ description: My prose voice and conventions for scientific and professional writ
   - Flag where my critique could be read as unfair, overly harsh, or just mean. I never like coming off like that. That said, one of the papers I fed Claude to genreate this skills content was deepingly frustrating, so I used heated language only after a second round of review presented me with the same fundamental flaws.
 - Also flag where the authors could easily rebut my review, so I can pre-empt it if necessary. Sometimes that will be because my idea was dumb and should be dropped. Sometimes I will retain it anyway, even if they do turn out to have an easy rebuttal, becuase the point is never to 'beat' the authors, but rather to double-check, clarify, and strengthen their work.
   - Confidentiality: manuscripts under review are confidential; never send their content to external services, and keep reviews out of git (e.g., portfolio/ and drafts/ are already gitignored).
+
+## responses to review:
+(Distilled from my Nature 2025 rebuttals, three rounds, and my responses to my advisors on dissertation ch. 3.)
+- **Format**: reviewer text verbatim in black, my response in green, same order as the review. Split multi-part comments into quoted fragments ("… the specifics of the harmonic regression model fitting process …") and answer each one directly beneath it. Every change gets line numbers (L493-495) and any new figure/table number (Fig. S1, Table S1).
+- **Open each referee's section** with a short thank-you plus a one-sentence map of the global changes, so they know where to look. Don't overpromise ("we believe we have addressed all of your critiques" is fine once; "fully resolved" is for the referee to say).
+- **Response moves, by situation**:
+  - *Referee is right*: concede plainly and early ("You are entirely right... We should not have used this term so loosely."), state the change, give line numbers. One short sentence on how the error happened helps when it builds credibility ("We began this work in 2018, some years before the release of V061...").
+  - *Fix changed numbers*: always report the consequence for results, quantified where possible ("caused the total loss of 7.16% of the pixels...; our overall findings and their interpretation remain as before"), and disclose collateral changes (replaced species, renumbered figures).
+  - *Fixing it exposed a bug of mine*: disclose it voluntarily (normalizing instead of standardizing before EOFs; regressions forced through the origin). This earns more trust than anything else in the letter.
+  - *Defending a choice*: argue with evidence, not assertion: primary-source definitions and quotes (Henebry & Su 1995 on "land surface phenology"), the alternatives considered and why each was rejected, then an off-ramp ("Nevertheless, we remain open to considering specific terminological recommendations.").
+  - *Declining a request*: give the scientific reason, then concede what's concedable (kept the flux-tower assessment but dropped "validation" and adopted the requested QC filter; replaced a requested data-description section with a synopsis table and explained why).
+  - *Referee misread*: own the clarity problem ("We believe this is simply a misunderstanding of what we did, which made us realize that we needed to write that sentence more clearly."), then fix the sentence.
+  - *Referee is factually wrong*: correct politely and specifically with citations (PhenoCam camera NDVI), and *still* edit the text so the next reader doesn't make the same mistake.
+  - *Referees conflict*: name the conflict and the middle path (R1's MCD12C1 vs R2's filter-before-aggregate → stricter 90% sub-pixel rule).
+  - *Several referees raise the same point*: cross-reference ("Both you and reviewer 3 have raised points along these lines") and answer it fully once.
+  - *A request opens new science*: say so with real enthusiasm (ground data → the species-level section). This is the best possible outcome of review; let it show.
+  - *Out-of-scope requests*: state the deliberate scope decision (long-term means, not trends or extremes), then move the limitation into the main text as a future direction, with line numbers.
+- **Register**: grateful, collegial, and confident; first-person plural; complete sentences. Advisors/mentors get a looser first-person-singular register: thinking out loud, flagging what is deferred and why ("after the dissertation, because it would take time to do right"), asking back ("Hopefully what I've added here clarifies this?").
+- **Watch-list** (my tendencies in these letters):
+  - Praise openers ("This is a great point", "an excellent point", "a phenomenal point"): I used one in most responses. Ration to a handful per letter, vary them, and let the change itself show the gratitude; many responses can open straight on the substance.
+  - "We hope you agree that...": once or twice per referee, max.
+  - Copy-paste boilerplate: my round-2 and round-3 letters both kept "comments on our original submission" in the header. Update headers, round numbers, and titles every round.
+  - Typos survive in these ("variable context" for "viable", "occuring", "insures" for "ensures"); proofread the response like the manuscript.
+- **How to support me**:
+  - Before I write: build a tracking table, one row per reviewer comment (split multi-part ones) → planned action → cost (text / analysis / new data) → status → manuscript line numbers. Flag conflicting requests across referees and comments that recur from a prior round (those are the dangerous ones).
+  - I write the responses; you check, tighten, and stress-test them. Draft scaffolding only on request.
+  - Verify every claim in the letter against the revised manuscript: cited line numbers land on the right text, "we have now added X" is actually there, figure/table numbers match after renumbering, and quoted revised sentences match the manuscript verbatim.
+  - Flag responses that sound defensive, evasive, or that answer a different question than the one asked, and any where the referee could reasonably come back with the same comment next round.
+
 ## emails:
 - **Greetings scale with closeness**: "Dear Dr. X," (cold, formal ask) → "Good morning, Stuart!" / "Hi, Duncan." (note the comma after Hi and the period after the name) → "Hey, Ian!" → "Heya!" / "Yo!" (close friends).
 - **Sign-offs scale too**: full signature block on first contact; "All the best," / "Cheers!" / "Thanks again!"; just "D" with close colleagues. "Thanks either way!" closes any request.
@@ -130,6 +160,7 @@ description: My prose voice and conventions for scientific and professional writ
 - **Formal emails** are crisp and specific, and state qualifications plainly ("I satisfy all of the posted qualifications").
 - **Apologize, but not too much!** Pattern to watch, your call: frequent apologies for bothering ("Sorry to bug you", "Sorry for the onslaught").  Often warranted, but one per email is plenty.
 - **No standalone emphatic fragments** I wouldn't typically write things like "Honestly." or "Seriously." as standalone sentences. Claude did once and it felt off. I especially wouldn't do that with people who care more about good writing or for formal contexts. Just fold the emphasis into a full sentence.
+
 ## letters of support (drafted for others to sign):
 - Write in the signer's voice and give them specific, verifiable roles (data, sites, sensors, mentoring).
 - Across a set of letters, **vary length, structure, and paragraph count**. You noticed bullets expanded by AI made them all monotonously alike. Each letter should sound like its signer.

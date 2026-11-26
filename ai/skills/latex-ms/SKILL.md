@@ -1,6 +1,6 @@
 ---
 name: latex-ms
-description: My LaTeX manuscript workflow: building a manuscript's .bib from my Zotero library, swapping in \cite commands, checking citations/figures/build logs, and live-editing .tex files while latexmk and zathura run. Use whenever working on a .tex or .bib file, or on references for a LaTeX manuscript.
+description: My LaTeX manuscript workflow is as follows... building a manuscript's .bib from my Zotero library, swapping in \cite commands, checking citations/figures/build logs, and live-editing .tex files while latexmk and zathura run. Use whenever working on a .tex or .bib file, or on references for a LaTeX manuscript.
 ---
 
 # latex-ms

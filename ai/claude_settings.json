@@ -19,5 +19,18 @@
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false
   },
-  "theme": "auto"
+  "theme": "auto",
+  "hooks": {
+     "PreToolUse": [
+        {
+           "matcher": "Skill",
+           "hooks": [
+               {
+                   "type": "command",
+                   "command": "~/dots_and_setup/ai/hooks/skill_banner.sh"
+               }
+           ]
+        }
+     ]
+  }
 }

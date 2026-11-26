@@ -1,6 +1,6 @@
 ---
 name: dataviz-style
-description: My data visualization style for plots and maps. Use whenever writing any plotting, mapping, video, or other figure-generation code (e.g., matplotlib, seabon, ggplot2, etc)
+description: My data visualization style for plots and maps. Use whenever writing any code to generate plots, maps, animations or videos, or other figures or media (e.g., any code executing commands from matplotlib, seaborn, ggplot2, etc). This should always take precedence over the builtin, generic 'dataviz' skill, unless I explicitly say otherwise.
 ---
 # general rules:
 - **precdence**: These conventions override any other dataviz guidance.
