@@ -78,6 +78,8 @@ description: My data visualization style for plots and maps. Use whenever writin
   (matplotlib: `pdf.fonttype: 42`, `svg.fonttype: 'none'`), never Type 3. Rasterize
   dense layers only (images, maps, >10k points; `rasterized=True`) at 600 dpi inside the
   vector file. PNG at 300 dpi for slides, docs, and quick looks. TIFF only if an outlet demands it.
+- **file size**: `rasterized=True` does nothing for `imshow` (already raster); the usual hidden bloat is full-res *vector* layers (coastlines, admin bounds). Simplify them to sub-pixel tolerance and clip
+  to the map extent before plotting. Drafts: PNG at 150 dpi, no TIFF; full-res PDF/TIFF only when a fig is flagged final. Print each saved file's size; flag anything > 5 MB.
 - **color**: RGB, colorblind-safe, readable in grayscale where feasible; never encode meaning by color alone if a second channel (shape, linestyle, label) is cheap.
 - **implementation**: put all of this in one `.mplstyle` (plus a ggplot2 theme for R), version-controlled in ~/dots_and_setup, with a small helper `fig(width='single'|'double'|..., mode='paper'|'slide'|'proposal')`.
 - **consider suggesting improvements**: Claude Code generated this whole block to satisfy the widest possible range of high-impact journals, presentation formats, and proposals, so I'll be keen to refine/enhance as I move forward.

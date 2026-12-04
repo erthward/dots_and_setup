@@ -10,7 +10,9 @@
       "NotebookEdit",
       "Bash(rm:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Artifact",
+      "mcp__claude_ai_Claude_Docs"
     ],
     "defaultMode": "default"
   },

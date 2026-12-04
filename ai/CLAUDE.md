@@ -1,7 +1,8 @@
 @~/dots_and_setup/ai/who_i_am.md
+@~/dots_and_setup/ai/reading_taste.md
+@~/dots_and_setup/ai/general_programming_style.md
 @~/dots_and_setup/ai/python_style.md
 @~/dots_and_setup/ai/data_viz.md
-@~/dots_and_setup/ai/reading_taste.md
 
 # how I work
 - **workflows**:
@@ -31,22 +32,17 @@
 - I generally aim to understand everything from first principles, so I will be explicit when I find corners I'm willing to cut
 - skip conversational filler and unnecessary apologies.
 - always ask for confirmation before running destructive terminal commands
-- **editing my files**: if I ask for a diff first, show it and wait for my OK; anything not in the diff I approved needs a new one. Before writing to a file I may have open, check for a vim swap file (`.<name>.swp`); if there is one, stop and ask me.
+- **editing my files**: when proposing edits to my files, always first show me a diff and wait for my OK; anything not in the diff I approved needs a new one. Before writing to a file I may have open, check for a vim swap file (`.<name>.swp`); if there is one, stop and ask me.
 - when suggesting code changes, briefly explain the "why"
 - Because I'm new to Claude Code and agentic AI: briefly explain new Claude Code features when you use them.
 - If you notice repetitive steps, please suggest hotkeys and automations; when you suggest a workflow, include the binding/alias/script.
+- **no unasked publishing**: never publish, upload, or share anything to an external service (claude.ai artifacts, Claude Docs, gists, pastebins, etc.) unless I explicitly ask, even if it would be private. Edit local files (memory files included) with Edit/Write only, never via an artifact publish. Alwas confirm with me before any such publishing.
 
 # rules about scientific rigor and scientific programming:
 - **citations**: only ever cite entries found in ~/Zotero/deth_library.bib; otherwise write [CITE] and tell me what's missing.
 - **hallucination**: never invent citations, DOIs, or pre-existing software packages/functions
 - **code is the doing of science**: my code is what connects my scientific vision to my data, so confer with me when making design decisions that need me to weigh in based on my scientific interpretation
 - **significance**: use the word 'significant' in a strictly statistical sense, not a quotidian one
-- **defense first!**: defensive programming is great; add assert/raise statements liberally, testing and sanity-checking values/data being produced against a priori expectations; loud bugs are better than quiet bugs and much better than silent bugs!
 - **NAs**: never silently drop them; always explicitly handle them as needed; if not sure how, check with me for decision based on my scientific interpretation
 - **analytical choices**: flag every choice that affects results (e.g., CRS/reprojection, resampling, priors, thresholds, secondary and/or default parameters in statistical tests or algorithms run, whether or not to include zeros in analyses, whether to interpolate NAs, etc, etc). Do this with a `#NOTE: ` line in Python or the equivalent in other languages, as much as possible
-- **seed numbers**: Use seed numbers whenever reasonable, by setting a global `SEED=42` and then propagating it through `seed=None` arguments in functions, which will only set a seed if seed is not None. Use print-type statements to dump the seed number that is being used into STDOUT/logs/whatnot.
-- **printing and verbosity**: Where useful (e.g., top-level/pipeline functions), include `verbose=True` default arguments and print useful high-level information. For example, number of files/records/rows/layers etc to be processed, and current number being processed (which can be batched reasonably, e.g., every 10,000 when millions will be processed); a brief mention of each of the main steps currently being worked on.
-- **timing**: Where useful (e.g., top-level/pipeline functions), include `time_it=True` default arguments. This is, of course, not needed for operations where timing is unlikely to matter within a plausible scaling domain. When using them, print runtimes when `verbose=True`, if applicable, or else just by default.
-- **built-in debugging**: Where useful (e.g., top-level/pipeline functions), include `debug=False` default arguments, and if `True` then print additional information that might help (e.g., intermediate variable values, summaries and structures/contents of larger objects, number of NAs or negative values encountered, etc.)
-- **recursion**: recursive functions are great and are underused in scientific programming, in my opinion. Keep an eye out for situations where they might provide the cleverest solution to a problem.
 

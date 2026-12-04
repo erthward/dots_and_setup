@@ -37,6 +37,16 @@ zathura window on the PDF. `latexmk -pvc` sees your saved change, rebuilds, and 
 - Keep a copy of the pre-edit file in the scratchpad and tell me where: manuscript files are often not in git yet.
 - If I say I don't see the change: ask if `texw` is still running, and read the log (below).
 
+## yellow-highlight flags (`\hl{}`)
+When Claude adds or edits LaTeX, it flags everything that needs your input or review with `\hl{}` (yellow via
+lua-ul/soul), so the compiled PDF doubles as your to-do list. Flag only what needs action from you; thus,  ordinary Claude
+edits stay unhighlighted, or the signal fades.
+- **Conventions** (so you can grep by type):
+  - `\hl{XXX}`, `\hl{N}`, `\hl{STATISTIC, P}`: numbers or results Claude can't compute or look up (e.g., outputs on
+    the cluster)
+  - `\hl{[CITE]}`, `\hl{[CITE Author Year]}`: a reference that isn't in the manuscript .bib yet; swap in
+    `\cite` once it's exported
+
 ## building the .bib
 1. Check the library timestamp (`find` prints it). Search: `python3 -I latex_ms.py find '<regex>' [...]` (matches author, title and key; lists
    duplicates and where their fields disagree).
@@ -67,6 +77,7 @@ plain-text citations, characters lmodern may lack, and (if a .log exists) undefi
 - **latexmk can exit 0 while symbols silently vanish**: always look for `Missing character` in the log. lmodern's text font lacks ≥ and ≤ (√ is
   fine); fix with `newunicodechar` (`\newunicodechar{≥}{\ensuremath{\geq}}`), don't replace them one by one.
 - Engine is LuaLaTeX (pandoc preambles load `lua-ul`/`luacolor` for it; pdfLaTeX rejects raw Unicode math symbols).
+- warn me if the compiled PDF is > 20 MB and list the largest figs (which are the most likly culprit)
 
 ## setup on a new machine (Pop!_OS/Ubuntu)
 ```zsh
