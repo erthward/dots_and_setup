@@ -1,6 +1,6 @@
 ---
 name: zotero-add
-description: Add papers, datasets, software, or other references to my Zotero library (into the "🤖📥" review collection) from a DOI or a hand-built item. Use when I ask to add/save something to Zotero, and offer it (don't do it unasked) when you recommend a paper or dataset I don't already have in ~/Zotero/deth_library.bib.
+description: Add papers, datasets, software, or other references to my Zotero library (into the "🤖📥" review collection) from a DOI or a hand-built item. Use when I ask to add/save something to Zotero, and offer it (don't do it unasked) when Claude recommends a paper or dataset I don't already have in ~/Zotero/deth_library.bib.
 ---
 
 # zotero-add

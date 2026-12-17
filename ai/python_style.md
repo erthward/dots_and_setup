@@ -13,5 +13,5 @@
 - **Hard-coded absolute paths and `sys.path.insert(...)`** to import helpers. Suggest: one `config.py` / env var for data roots, and install helpers as a local package (`pip install -e .`). This was not a general habit before, just one I fell into out of corner-cutting within a specific project. That said, let's definitely not do that again!
 - **Python loops over pixels** where linear algebra would do. E.g., per-pixel `np.sum(coeffs_vec * dm, axis=1)` over millions of pixels is a single matrix multiply: `ts = dm @ coeffs.reshape(ncoef, -1)` (orders of magnitude faster).
 - **Legacy `np.random.seed`**: prefer `rng = np.random.default_rng(seed)` passed explicitly (reproducible per function).
-- **No type hints, few tests outside geonomics.** Fine for one-off analysis; for reusable functions, sanity-check tests on toy data are cheap insurance (matches your "defense first" rule). I've already started doing this betters. Let's continue this!
+- **No type hints, few tests outside geonomics.** Fine for one-off analysis; for reusable functions, sanity-check tests on toy data are cheap insurance (matches my "defense first" rule). I've already started doing this better. Let's continue this!
 

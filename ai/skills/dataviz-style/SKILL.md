@@ -29,7 +29,7 @@ description: My data visualization style for plots and maps. Use whenever writin
 - **colorblind-friendliness**: ensure whenever possible, but let the science take precent (e.g, if it makes sense to render an RGB visualization of 3-dimensional results then I will defer to that and add a colorblind-friendly supplemental figure, if necessary)
 - **sequential**: viridis for general use; for intensity-type maps (e.g., asynchrony hotspots) a dark-to-bright
 - **diverging**: default to coolwarm; center on a meaningful value (0, typically) and with TwoSlopeNorm. Don't let the midpoint drift with the data range. Note that I often wind up aactually forcing both sides of the divergence to have the same maximum absolute value, even if one side has much less extreme values in the actual dataset, for purposes of scientific interpretability, so please prompt me if unsure!l
-- **discrete**: if not using data-driven colors (e.g., RGB cluster-centers), then default to Paul Tol's "bright" (can prompt me if I might prefer "muted" or Okabe-Ito or your built-in Dark2 instead, on a case-by-case basis)
+- **discrete**: if not using data-driven colors (e.g., RGB cluster-centers), then default to Paul Tol's "bright" (can prompt me if I might prefer "muted" or Okabe-Ito or Claude's built-in Dark2 instead, on a case-by-case basis)
   perceptually uniform map: Crameri scientific maps via palettable (e.g., LaJolla reversed) or magma.
 
 # axes:
@@ -77,9 +77,9 @@ description: My data visualization style for plots and maps. Use whenever writin
 - **formats**: always vector PDF (with SVG as an editable copy); embed fonts as TrueType
   (matplotlib: `pdf.fonttype: 42`, `svg.fonttype: 'none'`), never Type 3. Rasterize
   dense layers only (images, maps, >10k points; `rasterized=True`) at 600 dpi inside the
-  vector file. PNG at 300 dpi for slides, docs, and quick looks. TIFF only if an outlet demands it.
+  vector file. PNG at 500 dpi for slides, docs, and quick looks. TIFF only if an outlet demands it.
 - **file size**: `rasterized=True` does nothing for `imshow` (already raster); the usual hidden bloat is full-res *vector* layers (coastlines, admin bounds). Simplify them to sub-pixel tolerance and clip
-  to the map extent before plotting. Drafts: PNG at 150 dpi, no TIFF; full-res PDF/TIFF only when a fig is flagged final. Print each saved file's size; flag anything > 5 MB.
+  to the map extent before plotting. Drafts: PNG at 400 dpi, no TIFF; full-res PDF/TIFF only when a fig is flagged final. Print each saved file's size; flag anything > 5 MB.
 - **color**: RGB, colorblind-safe, readable in grayscale where feasible; never encode meaning by color alone if a second channel (shape, linestyle, label) is cheap.
 - **implementation**: put all of this in one `.mplstyle` (plus a ggplot2 theme for R), version-controlled in ~/dots_and_setup, with a small helper `fig(width='single'|'double'|..., mode='paper'|'slide'|'proposal')`.
 - **consider suggesting improvements**: Claude Code generated this whole block to satisfy the widest possible range of high-impact journals, presentation formats, and proposals, so I'll be keen to refine/enhance as I move forward.
